@@ -25,7 +25,7 @@ class FeeBreakdown:
 
 
 def apply_bps(amount_paise: int, bps: int) -> int:
-    return (amount_paise * bps + 5_000) // 10_000
+    return amount_paise * bps // 10_000
 
 
 def compute_fee(amount_paise: int, method: str) -> FeeBreakdown:
