@@ -44,5 +44,14 @@ def list_active_merchants(conn: sqlite3.Connection) -> list[Merchant]:
     return [Merchant(**dict(row)) for row in rows]
 
 
+def merchants_by_city(conn: sqlite3.Connection, city: str) -> list[Merchant]:
+    rows = conn.execute(
+        f"SELECT {COLUMNS} FROM merchants "
+        "WHERE city = ? COLLATE NOCASE AND status = 'active' ORDER BY name",
+        (city.strip(),),
+    ).fetchall()
+    return [Merchant(**dict(row)) for row in rows]
+
+
 def mask_account(bank_account: str) -> str:
     return "*" * max(len(bank_account) - 4, 0) + bank_account[-4:]
